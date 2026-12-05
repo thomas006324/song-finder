@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}Stats{% endblock %}
+
+{% block main %}
+    <h1>Stats</h1>
+    <p>{{ overall.total }} songs. Average energy {{ "%.2f" | format(overall.energy) }}, average danceability {{ "%.2f" | format(overall.dance) }}.</p>
+
+    <h2>Artists with the most songs</h2>
+    <table>
+        <thead><tr><th>Artist</th><th>Songs</th><th>Average energy</th></tr></thead>
+        <tbody>
+            {% for row in artists %}
+                <tr><td><a href="/?q={{ row.artist | urlencode }}">{{ row.artist }}</a></td><td>{{ row.songs }}</td><td>{{ "%.2f" | format(row.energy) }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Five longest songs</h2>
+    <ol>
+        {% for song in longest %}
+            <li>{{ song.name }} ({{ (song.duration_ms // 60000) }}:{{ "%02d" | format((song.duration_ms // 1000) % 60) }})</li>
+        {% endfor %}
+    </ol>
+
+    <h2>Most danceable</h2>
+    <p class="muted">Danceability, energy and valence all above 0.75.</p>
+    <ul>
+        {% for song in danceable %}
+            <li>{{ song.name }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

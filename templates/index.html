@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}Search{% endblock %}
+
+{% block main %}
+    <h1>Find a song</h1>
+    <form action="/" method="get">
+        <input name="q" type="search" placeholder="Song or artist, e.g. Drake" value="{{ q }}" autofocus autocomplete="off">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if q %}
+        <p>{{ songs | length }} result{{ "" if songs | length == 1 else "s" }} for "{{ q }}"</p>
+        {% if songs %}
+            <table>
+                <thead>
+                    <tr><th>Song</th><th>Artist</th><th>Energy</th><th>Danceability</th><th>Tempo</th></tr>
+                </thead>
+                <tbody>
+                    {% for song in songs %}
+                        <tr>
+                            <td>{{ song.song }}</td>
+                            <td>{{ song.artist }}</td>
+                            <td>{{ "%.2f" | format(song.energy) }}</td>
+                            <td>{{ "%.2f" | format(song.danceability) }}</td>
+                            <td>{{ song.tempo | round | int }} bpm</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% endif %}
+{% endblock %}
